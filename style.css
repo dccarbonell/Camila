@@ -1,0 +1,207 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    overflow:hidden;
+}
+
+/* ========================= */
+/* LLUVIA */
+/* ========================= */
+
+#rain-container{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:10;
+}
+
+.rain{
+    position:absolute;
+    width:55px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+/* ========================= */
+/* PANTALLAS */
+/* ========================= */
+
+.screen{
+    width:100vw;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    position:absolute;
+    z-index:1;
+}
+
+.screen.active{
+    display:flex;
+}
+
+/* PRIMERA */
+.navy-bg{
+    background:#0a1f44;
+    color:white;
+    text-align:center;
+}
+
+h1{
+    font-size:3.5rem;
+}
+
+/* TEXTO PRESIONAR */
+.press-text{
+    margin-top:40px;
+    font-size:1.3rem;
+    font-weight:bold;
+    opacity:0.85;
+    animation:blinkSoft 1.8s ease-in-out infinite;
+}
+
+@keyframes blinkSoft{
+    0%{opacity:0.4;}
+    50%{opacity:1;}
+    100%{opacity:0.4;}
+}
+
+/* EFECTO LATIDO ORIGINAL */
+.latido{
+    animation:latido 1.5s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    25%{transform:scale(1.08);}
+    50%{transform:scale(1);}
+    75%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+/* 🔥 TERCERA PANTALLA:
+   mueve horizontalmente + mantiene latido */
+#screen3 .card{
+    animation:latidoMove 1.5s infinite;
+}
+
+@keyframes latidoMove{
+    0%{transform:translateX(520px) scale(1);}
+    25%{transform:translateX(520px) scale(1.08);}
+    50%{transform:translateX(520px) scale(1);}
+    75%{transform:translateX(520px) scale(1.08);}
+    100%{transform:translateX(520px) scale(1);}
+}
+
+/* SEGUNDA */
+.bg-aeropuerto{
+    background:url("images/aeropuerto.jpeg") center 20%/cover no-repeat;
+}
+
+/* TERCERA */
+.bg-beso{
+    background:url("images/beso.jpeg") center/cover no-repeat;
+}
+
+/* TARJETAS */
+.card{
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    max-width:500px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+}
+
+.card-lower{
+    margin-top:380px;
+}
+
+.card-lower-more{
+    margin-top:380px;
+    max-width:440px;
+    padding:35px 35px;
+}
+
+h2{
+    font-size:1.5rem;
+}
+
+.pregunta{
+    margin-top:10px;
+    font-size:1.7rem;
+    color:#ff2e63;
+}
+
+.buttons{
+    margin-top:20px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:1rem;
+    border:none;
+    border-radius:12px;
+    margin:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:#ff2e63;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #ff2e63;
+}
+
+#yesBtn:hover::after{
+    content:" 💖 💕 💘";
+}
+
+#noBtn{
+    background:#ccc;
+    position:relative;
+}
+
+.gracias{
+    font-size:2.8rem;
+    color:#ff2e63;
+}
+
+.romantico{
+    margin-top:20px;
+    font-size:1.35rem;
+    font-weight:bold;
+    color:#222;
+}
+
+.teamo{
+    margin-top:12px;
+    font-size:1.65rem;
+    font-weight:900;
+    color:#b30059;
+    text-shadow:0 0 8px rgba(179,0,89,0.4);
+}
